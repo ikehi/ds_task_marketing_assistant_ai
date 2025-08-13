@@ -1,0 +1,17 @@
+{
+  "id": "campaign_001",
+  "title": "Summer Product Launch Campaign",
+  "content_type": "campaign",
+  "text": "Transform your summer with our revolutionary new product line. Experience the difference that quality and innovation make. Limited time offer - don't miss out on exclusive early access and special pricing. Join thousands of satisfied customers who have already discovered the secret to their best summer yet.",
+  "metadata": {
+    "campaign_type": "product_launch",
+    "target_audience": "lifestyle_enthusiasts",
+    "season": "summer",
+    "success_metrics": {
+      "open_rate": 0.28,
+      "click_rate": 0.15,
+      "conversion_rate": 0.08
+    }
+  },
+  "timestamp": "2024-01-15T10:30:00Z"
+} 

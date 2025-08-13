@@ -18,7 +18,7 @@ Marketing Assistant AI is an AI-powered tool designed to streamline the process 
 
 ## Tech Stack
 
-* **LLM** : Open-source or proprietary LLM fine-tuned for marketing.
+* **LLM** : Groq for fast and reliable text generation.
 * **Embeddings & Re-Ranking** : Cohere for embeddings and ranking results.
 * **Backend** : FastAPI for API services.
 * **Vector Database** : FAISS for content retrieval.
@@ -53,20 +53,62 @@ Marketing_Assistant_AI/
 
 ## Setup & Installation
 
-### 1. Clone the Repository
+### Prerequisites
 
+- Python 3.8 or higher
+- Cohere API key (get one at [cohere.ai](https://cohere.ai))
+- Groq API key (get one at [groq.com](https://groq.com))
+- Git
+
+### Quick Start
+
+1. **Clone the Repository**
 ```bash
 git clone http://23.29.118.76:3000/Test/ds_task_marketing_assistant_ai
-cd marketing-assistant-ai
+cd ds_task_marketing_assistant_ai
 ```
 
-### 2. Set Up the Backend
+2. **Run the Setup Script**
+```bash
+python setup.py
+```
 
+3. **Configure Your API Keys**
+Edit the `.env` file and replace `your_cohere_api_key_here` with your actual Cohere API key, and `your_groq_api_key_here` with your actual Groq API key.
+
+4. **Start the Server**
+```bash
+cd backend
+cd backend
+```
+
+5. **Test the API**
+```bash
+python test_api.py
+```
+
+### Manual Setup
+
+If you prefer to set up manually:
+
+1. **Install Dependencies**
 ```bash
 cd backend
 pip install -r requirements.txt
+```
+
+2. **Create Environment File**
+```bash
+cp env_template.txt .env
+# Edit .env and add your Cohere API key
+```
+
+3. **Start the Server**
+```bash
 python main.py
 ```
+
+The API will be available at `http://localhost:8000`
 
 ## AI Copywriting Process
 
@@ -84,10 +126,65 @@ python main.py
 import requests
 
 url = "http://localhost:8000/generate-copy"
-data = {"prompt": "Write a social media post for our new product launch"}
+data = {
+    "prompt": "Write a social media post for our new product launch",
+    "content_type": "social",
+    "additional_context": {
+        "product_name": "SmartFit Pro",
+        "target_audience": "fitness enthusiasts"
+    }
+}
 response = requests.post(url, json=data)
 print(response.json())
 ```
+
+#### Add Training Data
+
+```python
+import requests
+
+url = "http://localhost:8000/add-training-data"
+data = {
+    "documents": [
+        {
+            "text": "Transform your business with our innovative solutions.",
+            "metadata": {
+                "content_type": "email",
+                "campaign_type": "business_solutions"
+            }
+        }
+    ]
+}
+response = requests.post(url, json=data)
+print(response.json())
+```
+
+#### Search for Relevant Content
+
+```python
+import requests
+
+url = "http://localhost:8000/search"
+data = {"query": "product launch campaign", "top_k": 5}
+response = requests.post(url, json=data)
+print(response.json())
+```
+
+## API Endpoints
+
+### Core Endpoints
+- `POST /generate-copy` - Generate marketing copy
+- `POST /add-training-data` - Add new training data
+- `POST /search` - Search for relevant content
+- `GET /health` - Health check
+
+### Management Endpoints
+- `GET /system-stats` - Get system statistics
+- `GET /generation-history` - Get recent generations
+- `POST /update-brand-guidelines` - Update brand guidelines
+- `GET /brand-guidelines` - Get current guidelines
+
+For detailed API documentation, see `docs/API_Documentation.md`.
 
 ## Success Criteria
 
@@ -95,3 +192,17 @@ print(response.json())
 * AI can be updated with new marketing materials.
 * CRUD functionality to manage training data.
 * AI adapts to new marketing trends and user queries.
+
+## Testing
+
+Run the test script to verify everything is working:
+
+```bash
+python test_api.py
+```
+
+## Documentation
+
+- `docs/README.md` - Developer documentation
+- `docs/API_Documentation.md` - Complete API reference
+- `test_api.py` - Example usage and testing
